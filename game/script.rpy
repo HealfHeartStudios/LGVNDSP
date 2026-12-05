@@ -68,7 +68,11 @@ label start:
     #w jump to send to the tech demo, should be commented out for final build
     #w jump Beta
     scene message with dissolve
-    l "This game is a work in progress started on 2025 Nov 8. last updated 2026 Nov 11th."
+
+
+
+
+    l "This game is a work in progress started on 2025 Nov 8. last updated 2026 Nov 29th."
     g "Both full first dates are complete text wise, minus some last minute changes that may occur. Backgrounds are unfinished and audio is still missing from the game confusing which Sadly means you don't get to hear my moans."
     l "Maybe next time ;)."
     g "Thank you for testing, please report any issues to SM_pai in DM's! remember this is a private test build! Do not post SS or any content from these builds in public places. We want the plot to be a surprise!"
@@ -1807,7 +1811,7 @@ label ldate2_2:
             L "sure."
             jump ldate2_3
 
-label ldate2_3
+label ldate2_3:
     l "If I would have know you were going to take this so seriously I might have thrown something more fancy on."
     hide lara
     show lara think
@@ -1878,10 +1882,8 @@ label ldate2_3
 label ldate2_10:
     nar "I grab the drink from the catch in the bottom of the machine before making my way back over to the bench."
     nar ""
-
     scene error
     pause
-
         
 
 
