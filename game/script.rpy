@@ -72,6 +72,14 @@ label start:
 
 
 
+
+
+
+
+
+
+
+
     l "This game is a work in progress started on 2025 Nov 8. last updated 2026 Nov 29th."
     g "Both full first dates are complete text wise, minus some last minute changes that may occur. Backgrounds are unfinished and audio is still missing from the game confusing which Sadly means you don't get to hear my moans."
     l "Maybe next time ;)."
