@@ -2,9 +2,9 @@
 errors listed below, and try again.
 
 
-File "game/script.rpy", line 71: expected 'label_name' not found.
-    jump
-        ^
+File "game/script.rpy", line 87: invalid syntax
+    persistent.vest_var =
+                               ^
 
 Ren'Py Version: Ren'Py 8.4.1.25072401
-Tue Dec  1 16:03:04 2026
+Sat Dec 12 23:46:05 2026

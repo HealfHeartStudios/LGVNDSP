@@ -1,4 +1,6 @@
-﻿#w Code Project Start Date Nov 8 2025
+﻿#w Main Script File For GALVN
+
+#w Code Project Start Date Nov 8 2025
 #w This is a github test 2
 #w ------------------------------------------------------------------------------------------------------------------------------------------------
 #w Character definitions. setting var name, screen name, name color.
@@ -37,6 +39,7 @@ default event = 0
 default drink = 0
 default lara_date_count = 0
 default ghosty_date_count = 0
+# what does WF mean??? who put this here????
 default wf = 0
 #w for Date var. 0 is Lara 1 is Ghosty.
 default date_1=0
@@ -44,6 +47,7 @@ default date_2=0
 default val_choice=0
 default date_3=0
 default path=0
+default persistent.vest_var = 0
 #w ------------------------------------------------------------------------------------------------------------------------------------------------
 #w May not be needed. do not delete just incase. I have no clue what the fuck im doing.
 #w ------------------------------------------------------------------------------------------------------------------------------------------------
@@ -70,10 +74,20 @@ label start:
     scene message with dissolve
 
 
+#y TEST PERSISTENT CODE, Delete or remove before final build start
+    if persistent.vest_var == 1:
+        l "this worked!"
+    
+    else:
+        l "test 1!"
+        $ persistent.vest_var = 1
+        $persistent.save
 
-
-
-
+    l "if you go any further all memory will be reset!"
+    l "..."
+    $ persistent.vest_var = 0
+    $persistent.save
+#y TEST PERSISTENT CODE, Delete or remove before final build end
 
 
 
@@ -401,7 +415,7 @@ label namecheckcode:
     if not povname:
         $ povname = "The Slayer Of Wine Glasses"  
 
-    if povname in [ "MaiMelons", "MKscorp", "Iffy", "Hatchet-Ears", "Reese", "AnimeGeorge2001", "SaiSuta", "Zero-Q", "SadBoiOnline", "Ricky Dupon", "Minner", "Befortuned", "Lxxi", "Staz", "Silvie", "Jorn"]:
+    if povname in [ "IAMAMAZING100","MaiMelons", "MKscorp", "Iffy", "Hatchet-Ears", "Reese", "AnimeGeorge2001", "SaiSuta", "Zero-Q", "SadBoiOnline", "Ricky Dupon", "Minner", "Befortuned","Befortuned Minner Man", "Lxxi", "Staz", "Silvie", "Jorn"]:
         jump friendlyname
 
     if povname in [ "ScarletRose", "Scarlet Rose", "scarletrose", "scarlet rose", "Lara Chiba", "Ghosty O'hara", "Fanta O'hara", "Spirit O'hara", "Saki O'hara", "Skyla Chiba", "Sakura Tatebayashi"]:
@@ -1164,7 +1178,6 @@ label bbbs2a:
 
     gf "Hot."
     jump bbbs2  
-
 label bbbs2:
     hide blara pout
     hide blara blush smile
@@ -1584,9 +1597,6 @@ label bbb_el:
     nar "..."
 
     jump night1
-
-
-
 #p=============================================================================
 #p=============================================================================
 #p=============================================================================
