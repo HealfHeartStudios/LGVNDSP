@@ -1930,6 +1930,28 @@ label ldate2_3:
 label ldate2_10:
     nar "I grab the drink from the catch in the bottom of the machine before making my way back over to the bench."
     nar ""
+
+
+    if vendingchoice = 1
+        l "water?"
+
+    if vendingchoice = 2
+        l "Soda?"
+
+    if vendingchoice = 3
+        l "Milk?"
+
+    if vendingchoice = 4
+        l "Tea?"
+
+    if vendingchoice = 5
+        l "Energy?"
+
+    if vendingchoice = 6
+        l "Coffee?"
+
+    if vendingchoice = 7
+        l "WTF?"
     scene error
     pause
         
