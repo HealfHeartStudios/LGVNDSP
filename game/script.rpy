@@ -1855,6 +1855,12 @@ label ldate2_3:
     l "Anyways, shall we walk?"
     scene parkd2 with dissolve
     nar "The park is far more beautiful than I remember it being, or maybe I've just never taken the time to truly look around."
+    nar "It's truly amazing how breathtaking the world can be when you take the time to appreciate it."
+    pov "I feel like I could walk these paths forev"
+    l_shout "*HUFF WHEEZE*"
+    l "I'm... So... Tired..."
+    nar "Lara has regained her compsure before I can even start to respond."
+    l "I-I promise I don't usually get exhausted so easily. I just didn't sleep well last night."
     
     #continue text here
 
