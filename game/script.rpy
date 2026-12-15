@@ -36,6 +36,7 @@ define ph = Character("Phone", color="#faf0f0")
 default lara_love = 5
 default ghosty_love = 5
 default event = 0
+default vendingchoice = 0
 default drink = 0
 default lara_date_count = 0
 default ghosty_date_count = 0
@@ -1861,47 +1862,69 @@ label ldate2_3:
     l "I'm... So... Tired..."
     nar "Lara has regained her compsure before I can even start to respond."
     l "I-I promise I don't usually get exhausted so easily. I just didn't sleep well last night."
-    
-    #continue text here
+    pov "Now that you mention it you do look pretty tired, Why couldn't you fall asleep?"
+    l "I just... Was thinking about some things."
+    pov "Do you wanna talk about it?"
+    l "I'd rather not."
+    pov "That's fine! Do you want to sit down together for a bit and take a breather?"
+    nar "Lara takes a moment before responding, It's like shes overanalyzing every decision."
+    l "That would be nice. Thank you [povname]."
+    scene parklcg1
+    nar "As she sits down on the bench I notice a nearby vending machine."
+    pov "Hey, Do you want something to dirnk? It might help you feel better."
+    l "Oh, sure. Do you want me to pay for it?"
+    pov "No, It's fine just wait here and i'll go get you something."
+    l "Okay, Thank you so much."
+    nar "the walk to the vending machine is short, but no amount of time could have prepared me for what I was met with"
+    scene parkvendingmachine
+    pov "What the hell kind of vending machine is this?"
+    nar "Sure, the usual suspects are here, soda, water, tea, but what kind of vending machine carries wine?"
+    nar "And only one kind of soda? Not even one flavor of hill mist is here."
+    nar "I didn't think to ask what kind of drink she would want and it would be a little embarassing to walk back to her."
+    nar "Ill just do my best to guess what she might like."
 
-
-
-
-
+    #vending machine q
     menu:
         "Which drink should I pick?"
 
         "Water":
             nar "It may be the basic choice, but I'm sure its something she will be okay with."
+            $ vendingchoice = 1
             jump ldate2_10
 
         "Soda": 
             nar "Everyone loves Cola right?"
             $ lara_love = lara_love + 2
+            $ vendingchoice = 2
             jump ldate2_10
 
         "Milk":
             nar "Some nice cold milk Might wake her up a little."
             $ lara_love = lara_love - 1
+            $ vendingchoice = 3
             jump ldate2_10
 
         "Tea":
             nar "Tea has always made me feel better when I'm exhausted."
             $ lara_love = lara_love + 1
+            $ vendingchoice = 4
             jump ldate2_10
 
         "Energy Drink":
             nar "An energy drink will for sure wake her up."
             $ lara_love = lara_love + 2
+            $ vendingchoice = 5
             jump ldate2_10
 
         "Coffee":
             nar "Coffee will forsure give her some energy."
             $ lara_love = lara_love - 3
+            $ vendingchoice = 6
             jump ldate2_10
 
         "Wine?":
             nar "This is too strange to pass up."
+            $ vendingchoice = 7
             jump ldate2_10
 
 label ldate2_10:
