@@ -1855,6 +1855,7 @@ label ldate2_3:
     l "Anyways, shall we walk?"
     scene parkd2 with dissolve
     nar "The park is far more beautiful than I remember it being, or maybe I've just never taken the time to truly look around."
+    
     #continue text here
 
 
