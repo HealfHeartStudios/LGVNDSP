@@ -1,30 +1,35 @@
 ﻿I'm sorry, but an uncaught exception occurred.
 
 While running game code:
-  File "game/script.rpy", line 83, in script
-    $persistent.save()
-  File "game/script.rpy", line 83, in <module>
-    $persistent.save()
-     ~~~~~~~~~~~~~~~^^
-TypeError: 'NoneType' object is not callable
+  File "game/script.rpy", line 1935, in script
+    if vendingchoice = 1:
+  File "game/script.rpy", line 1935
+    vendingchoice = 1
+                  ^^^
+SyntaxError: invalid syntax
 
 -- Full Traceback ------------------------------------------------------------
 
 Traceback (most recent call last):
-  File "game/script.rpy", line 83, in script
-    $persistent.save()
-  File "renpy/ast.py", line 1187, in execute
-    renpy.python.py_exec_bytecode(self.code.bytecode, self.hide, store=self.store)
-    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "renpy/python.py", line 1260, in py_exec_bytecode
-    exec(bytecode, globals, locals)
-    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "game/script.rpy", line 83, in <module>
-    $persistent.save()
-     ~~~~~~~~~~~~~~~^^
-TypeError: 'NoneType' object is not callable
+  File "game/script.rpy", line 1935, in script
+    if vendingchoice = 1:
+  File "renpy/ast.py", line 2079, in execute
+    if renpy.python.py_eval(condition):
+       ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^ 
+  File "renpy/python.py", line 1290, in py_eval
+    code = py_compile(code, "eval")
+           ~~~~~~~~~~^^^^^^^^^^^^^^
+  File "renpy/python.py", line 1247, in py_compile
+    raise e
+  File "renpy/python.py", line 1177, in py_compile
+    tree = compile(source, filename, py_mode, ast.PyCF_ONLY_AST | flags, True)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "game/script.rpy", line 1935
+    vendingchoice = 1
+                  ^^^
+SyntaxError: invalid syntax
 
 Windows-10-10.0.19045-SP0 AMD64
 Ren'Py 8.4.1.25072401
 Ghosty&Lara 0.1
-Sat Dec 12 23:45:03 2026
+Mon Dec 14 20:24:31 2026

@@ -75,15 +75,18 @@ label start:
     scene message with dissolve
 
 
-#y TEST PERSISTENT CODE, Delete or remove before final build start
+#y TEST PERSISTENT CODE, Delete or comment out before final build start
     if persistent.vest_var == 1:
-        l "this worked!"
+        l "Hello Again <3"
+        l "Don't leave me again without saving..."
+        l "Promise?"
     
     else:
-        l "test 1!"
+        l "Hello, Nice to meet you!"
         $ persistent.vest_var = 1
         $persistent.save
 
+    l "So how are things?"
     l "if you go any further all memory will be reset!"
     l "..."
     $ persistent.vest_var = 0
@@ -1927,30 +1930,32 @@ label ldate2_3:
             $ vendingchoice = 7
             jump ldate2_10
 
+#w end choices for vending machine
+
 label ldate2_10:
     nar "I grab the drink from the catch in the bottom of the machine before making my way back over to the bench."
     nar ""
 
 
-    if vendingchoice = 1
+    if vendingchoice == 1:
         l "water?"
 
-    if vendingchoice = 2
+    if vendingchoice == 2:
         l "Soda?"
 
-    if vendingchoice = 3
+    if vendingchoice == 3:
         l "Milk?"
 
-    if vendingchoice = 4
+    if vendingchoice == 4:
         l "Tea?"
 
-    if vendingchoice = 5
+    if vendingchoice == 5:
         l "Energy?"
 
-    if vendingchoice = 6
+    if vendingchoice == 6:
         l "Coffee?"
 
-    if vendingchoice = 7
+    if vendingchoice == 7:
         l "WTF?"
     scene error
     pause
@@ -1971,6 +1976,7 @@ label ldate2_10:
 #p Ghosty Park Date! Date 2!
 
 label sdate2_1:
+
     scene error
     pause
 
