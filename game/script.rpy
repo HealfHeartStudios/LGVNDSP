@@ -85,34 +85,31 @@ label start:
 
 #y TEST PERSISTENT CODE, Delete or comment out before final build start
     if persistent.vest_var == 1:
-        l "Hello Again <3"
-        l "Don't leave me again without saving..."
-        l "Promise?"
+        l "Hello Again <3!~"
+        g "One playthrough wasn't enough for you?"
+        l "Don't tease them! Thank you for your continued testing. Sm has spent many hours testing this game but things were surely missed"
+        g "Send anything you find thats wrong no matter how small his way! Maybe we will keep track of bug reports and whoever reports the most will get a *special* prize~"
     
     else:
-        l "Hello, Nice to meet you!"
+        l "This game is a work in progress started on 2025 Nov 8. last updated 2026 Dec 16th."
+        g "Both full first and second dates are complete text wise, minus some last minute changes that may occur. Backgrounds are unfinished and most audio is still missing from the game. These elements will be added at the end of development. "
+        l "A good bit of progress has been made on both the 'mall shopping day' and the 'valentines dance' sections of the game as well. These sections are included in this demo but are in a much earlier state."
+        g "Thank you for testing, please report any issues to SM_pai in DM's! remember this is a private test build! Do not post SS or any content from these builds in public places. We want the plot to be a surprise!"
+        l "I hope the new content was worth the wait, less work has been completed than we originally hoped but this year was less than perfect, here's hoping we can give you something even more amazing next year."
+        g "Welcome to the next level! Are you up 2 it?"
+        l "was that a SEGA reference??? I'm SO proud of you!"
         $ persistent.vest_var = 1
         $persistent.save
 
-    l "So how are things?"
-    l "if you go any further all memory will be reset!"
+    # this code delete persistent variable
+    l "if you go any further all game memory will be reset! If you see this string please alert SM imediately! A critical error has gone wrong with compilation if this string appears in the final game!"
     l "..."
     $ persistent.vest_var = 0
     $persistent.save
+    # this code delete persistent variable
 #y TEST PERSISTENT CODE, Delete or remove before final build end
 
 
-
-
-
-
-    l "This game is a work in progress started on 2025 Nov 8. last updated 2026 Nov 29th."
-    g "Both full first dates are complete text wise, minus some last minute changes that may occur. Backgrounds are unfinished and audio is still missing from the game confusing which Sadly means you don't get to hear my moans."
-    l "Maybe next time ;)."
-    g "Thank you for testing, please report any issues to SM_pai in DM's! remember this is a private test build! Do not post SS or any content from these builds in public places. We want the plot to be a surprise!"
-    l "If you all behave maybe I'll give all the testers a little something special in game when the final build comes along~!"
-    g "Welcome to the next level"
-    l "was that a SEGA reference??? I'm SO proud of you!"
 
 label Intro:
     scene bbb outside with fade
