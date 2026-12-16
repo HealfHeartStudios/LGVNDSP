@@ -2,33 +2,9 @@
 errors listed below, and try again.
 
 
-File "game/script.rpy", line 1935: reached end of line when expecting ':'.
-    if vendingchoice = 1
-                        ^
-
-File "game/script.rpy", line 1938: reached end of line when expecting ':'.
-    if vendingchoice = 2
-                        ^
-
-File "game/script.rpy", line 1941: reached end of line when expecting ':'.
-    if vendingchoice = 3
-                        ^
-
-File "game/script.rpy", line 1944: reached end of line when expecting ':'.
-    if vendingchoice = 4
-                        ^
-
-File "game/script.rpy", line 1947: reached end of line when expecting ':'.
-    if vendingchoice = 5
-                        ^
-
-File "game/script.rpy", line 1950: reached end of line when expecting ':'.
-    if vendingchoice = 6
-                        ^
-
-File "game/script.rpy", line 1953: reached end of line when expecting ':'.
-    if vendingchoice = 7
-                        ^
+File "game/script.rpy", line 2045: expected statement.
+    nar
+       ^
 
 Ren'Py Version: Ren'Py 8.4.1.25072401
-Mon Dec 14 20:23:45 2026
+Wed Dec 16 03:21:07 2026

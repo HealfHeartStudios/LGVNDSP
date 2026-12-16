@@ -21,6 +21,7 @@ define gf_whisper = Character("Saki O'hara", who_color="#a900af", what_size=18)
 #w Side Characters
 define f = Character("Fanta O'hara", who_color="#d47100")
 define s = Character("Spirit O'hara", who_color="#c55ca6")
+define sakurawho = Character("???", who_color="#ff8292")
 define sa = Character("Sakura Tatebayashi", who_color="#ff8292")
 define sas = Character("Sakura Tatebayashi", who_color="#ff8292", what_size=18)
 #w PC related Characters
@@ -33,21 +34,28 @@ define ph = Character("Phone", color="#faf0f0")
 #w ------------------------------------------------------------------------------------------------------------------------------------------------
 #w affection scores and other flags
 #w ------------------------------------------------------------------------------------------------------------------------------------------------
+#w Don't go playing with a girls heart.
 default lara_love = 5
 default ghosty_love = 5
+#w the defualt event flag. use for one time events that don't require long term memory
 default event = 0
+#w What drink was chosen out of the vending machine
 default vendingchoice = 0
+#w did the player take sakuras free drink?
 default drink = 0
+#w counting how many dates player has gone on with chosen girl
 default lara_date_count = 0
 default ghosty_date_count = 0
-# what does WF mean??? who put this here????
+#w what does WF mean??? who put this here????
 default wf = 0
 #w for Date var. 0 is Lara 1 is Ghosty.
 default date_1=0
 default date_2=0
 default val_choice=0
 default date_3=0
+#w What path the player is on. 0 is Lara 1 is Ghosty.
 default path=0
+#w persistnet data, used for 4th wall things and "Full memory".
 default persistent.vest_var = 0
 #w ------------------------------------------------------------------------------------------------------------------------------------------------
 #w May not be needed. do not delete just incase. I have no clue what the fuck im doing.
@@ -69,7 +77,7 @@ label splashscreen:
 label start:
     #w initalize the normal event flag, this should be done before and after every time it is used just incase.
     $ event = 0
-    #w jump test
+    jump test
     #w jump to send to the tech demo, should be commented out for final build
     #w jump Beta
     scene message with dissolve
@@ -1934,6 +1942,9 @@ label ldate2_3:
 
 label ldate2_10:
     nar "I grab the drink from the catch in the bottom of the machine before making my way back over to the bench."
+
+    #w continue writing for Laras Park Date here!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+
     nar ""
 
 
@@ -1959,7 +1970,10 @@ label ldate2_10:
         l "WTF?"
     scene error
     pause
-        
+
+
+
+    
 
 
 
@@ -1984,35 +1998,62 @@ label sdate2_1:
 
 
 
+#p End Ghosty Park Date! Date 2!
 
 
 
 
 
+#r Mall Shopping Day
+#p Mall Shopping Day
 
+label TheMaw:
 
+scene black with dissolve
+nar "..."
+nar "Mmm?"
+nar "What time is it?"
+scene phonetime1 with dissolve
+nar "..."
+nar "It's noon already?"
+nar "The past few days have been exhausting in the most un-expected way, It's no wonder I over slept."
+nar "Well, even so I can't let a day off go to waste. I'll get out of bed and do something..."
+nar "Just..."
+scene black with dissolve
+nar "5 more minutes..."
+nar "..."
+scene mall1 with dissolve
+pov "*Yawn*"
+nar "After sleeping a *little* longer than 5 minutes I managed to drag myself out of bed and to our local shopping mall."
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+if date_2 == 0:
+        nar "That new expansion Lara mentioned for the MMO should be coming out today, so I've decided to go buy a physical copy for my collection."
+        nar "It at the very least gives me something to do today."
+else:
+    nar "I think the new expansion for Quest treasures online is coming out today, So I've decided to go buy a physical copy for my collection."
+    nar "It at the very least gives me something to do today."
+label test:
+nar "The mall is usually super crowded on weekends but thankfully I seem to have arrived during a less busy time of day."
+nar "As I walk through the crowded halls something unexpected catches my eye."
+scene mall_bbb_Banner with dissolve
+nar "A BBB banner?"
+scene mall_bbb
+show suc sak happy with dissolve
+sakurawho "Lady Killer!~"
+#w continue writing for The Maw here!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!    
+scene error
+nar "."
+#w delete above error once maw is finished
+#r End Mall Shopping Day
+#p End Mall Shopping Day
 
 
 
 
 
 #w Ending of the game, put credits here in the future!
- #y__________________________Text For Valentines Demo2_______________________________________
+    #y__________________________Text For Valentines Demo2_______________________________________
+label message:
     scene message with dissolve
     nar "This concludes the second Valentines test demo."
     nar "Thank you so much for testing out the new dates, please send any feedback you have to @sm_pai or put it in the GAL channel in the discord server."
@@ -2029,14 +2070,14 @@ label sdate2_1:
     nar "..."
     if lara_date_count >= ghosty_date_count:
         l "Psst... Hey you still there [povname] ?"
-        l "There's a lot of name easter eggs to find!"
-        l "Here are 2 of the most interesting ones. Sm told me to tell you about them."
-        l "Try naming yourself 'Mlzrt' or 'Daddy'"
-        l "Okay. thank you for playing my route! Love you~! B-bye!"
+        # l "There's a lot of name easter eggs to find!"
+        # l "Here are 2 of the most interesting ones. Sm told me to tell you about them."
+        # l "Try naming yourself 'Mlzrt' or 'Daddy'"
+        # l "Okay. thank you for playing my route! Love you~! B-bye!"
     scene black with dissolve
-label end:
-   
+
     #r this ends the game do not add anything after this point.
+label end:
     return
 #y ------------------------------------------------------------------------------------------------------------------------------------------------
 #r End of game above, next is sub systems used for special events
@@ -2086,7 +2127,7 @@ label end:
 
 
 
-#w name checker output for Final
+#w name checker output for Final game
     label friendlyname:
         l "Oh! You have the same name as one of my friends"
         l "What a coincidence."
